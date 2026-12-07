@@ -1,0 +1,9 @@
+"use client";
+import { useState } from "react";
+import { PageShell, PageTitle, useLang } from "@/components/Site";
+import { products } from "@/lib/data";
+export default function ProductsPage(){
+ const {lang}=useLang();const fr=lang==="fr";const [added,setAdded]=useState("");
+ function add(id:number){const cart=JSON.parse(localStorage.getItem("agrovie-cart")||"[]");const found=cart.find((x:{id:number})=>x.id===id);if(found)found.qty+=1;else cart.push({id,qty:1});localStorage.setItem("agrovie-cart",JSON.stringify(cart));setAdded(fr?"Produit ajouté au panier.":"Product added to cart.");}
+ return <PageShell><PageTitle eyebrow={fr?"CATALOGUE":"CATALOGUE"} title={fr?"Nos produits agricoles":"Our agricultural products"} description={fr?"Découvrez une sélection indicative de produits agricoles. Les disponibilités et tarifs sont à confirmer.":"Explore a sample selection of agricultural products. Availability and prices must be confirmed."}/><section className="section"><div className="container">{added&&<p className="notice">{added}</p>}<div className="grid-4">{products.map(p=><article className="card" key={p.id}><div className="product-image"><img src={p.image} alt={p.name}/></div><div className="card-body"><span className="pill">{p.category}</span><h3 style={{marginTop:12}}>{p.name}</h3><p>{p.description}</p><div className="row-between"><div><div className="price">${p.price}</div><small style={{color:"var(--muted)"}}>{p.unit}</small></div><button className="btn" onClick={()=>add(p.id)}>{fr?"Ajouter":"Add"}</button></div></div></article>)}</div><p style={{fontSize:12,color:"var(--muted)",marginTop:25}}>{fr?"Les produits, prix et photos sont des exemples à remplacer par le catalogue officiel d'Agrovie.":"Products, prices and photos are sample content and should be replaced with Agrovie's approved catalogue."}</p></div></section></PageShell>;
+}
